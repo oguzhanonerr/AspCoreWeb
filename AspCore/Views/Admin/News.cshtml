@@ -1,0 +1,33 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<News>
+
+<div class="content">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr class="fw-bold">
+                <td>Id</td>
+                <td>Başlık</td>
+                <td>Resim</td>
+                <td>İşlemler</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NewsId</td>
+                    <td>@item.NewsTitle</td>
+                    <td>
+                        <img src="@item.NewsImage" alt class="img-fluid" style="width:100px">
+                    </td>
+                    <td>
+                        <a href="/Admin/EditNews?id=@item.NewsId" class="btn btn-success">Değiştir</a>
+                        <a href="/Admin/DeleteNews?id=@item.NewsId" class="btn btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </table>
+        <a href="/Admin/AddNews" class="btn btn-primary">Ekle</a>
+    </div>
+</div>

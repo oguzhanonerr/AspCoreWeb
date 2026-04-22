@@ -1,0 +1,23 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<News>
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="NewsTitle" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <textarea type="text" name="NewsDescription" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Resim</label>
+            <input type="file" name="NewsImage" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Ekle</button>
+    </form>
+</div>

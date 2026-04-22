@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="~/css/styleAdmin.css">
+        <link rel="stylesheet" href="~/css/bootstrap.min.css">
+        <link rel="stylesheet" href="~/css/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+        <title>Admin Layout</title>
+    </head>
+    <body>
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar d-flex flex-column">
+            <div class="logo text-center"><a href="/Admin/Index">Admin Panel</a></div>
+
+            <div class="menu-title">Menü</div>
+            <a href="/Admin/Index" class="d-flex align-items-center"><i
+                    class="bi bi-house-door"></i>
+                AnaSayfa</a>
+            <a href="/Admin/Settings" class="d-flex align-items-center"><i
+                    class="bi bi-sliders"></i> Genel Ayarlar</a>
+            <a href="/Admin/Contact" class="d-flex align-items-center"><i
+                    class="bi bi-telephone"></i> İletişim</a>
+
+            <div class="menu-title">Sayfa Ayarları</div>
+            <a href="/Admin/Slider" class="d-flex align-items-center"><i
+                    class="bi bi-images"></i> Slider</a>
+            <a href="/Admin/About" class="d-flex align-items-center"><i
+                    class="bi bi-info-circle"></i> Kurumsal</a>
+            <a href="/Admin/Info" class="d-flex align-items-center"><i
+                    class="bi bi-stack"></i> Bilgi Alanı</a>
+            <a href="/Admin/Services" class="d-flex align-items-center"><i
+                    class="bi bi-cart"></i> Servisler</a>
+            <a href="/Admin/Gallery" class="d-flex align-items-center"><i
+                    class="bi bi-images"></i> Galeri</a>
+            <a href="/Admin/News" class="d-flex align-items-center"><i
+                    class="bi bi-newspaper"></i> Haberler</a>
+        </nav>
+
+        <!-- TOPBAR -->
+        <header class="topbar d-flex align-items-center">
+            <button class="btn btn-light d-lg-none me-3" id="menuToggle">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <input type="text" class="form-control" placeholder="Search..."
+                style="max-width:300px;">
+
+            <div class="flex-grow-1"></div>
+
+            <div class="dropdown ms-3">
+                <div class="d-flex align-items-center dropdown-toggle"
+                    data-bs-toggle="dropdown" style="cursor:pointer;">
+                    <i class="bi bi-person" style="font-size: 30px;"></i>
+                    <div class="ms-2 d-none d-sm-block">
+                        <div class="fw-semibold">Admin</div>
+                    </div>
+                </div>
+
+                <ul class="dropdown-menu dropdown-menu-end mt-2">
+                    <li><a class="dropdown-item" href="/AnaSayfa/Index"><i
+                                class="bi bi-box-arrow-in-left"></i> Siteye
+                            Git</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#"><i
+                                class="bi bi-box-arrow-right"></i> Çıkış
+                            Yap</a></li>
+                </ul>
+            </div>
+        </header>
+        @RenderBody()
+ <!-- JS -->
+        <script src="~/js/scriptAdmin.js"></script>
+        <script
+            src="/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

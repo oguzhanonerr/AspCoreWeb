@@ -1,0 +1,19 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<Slider>
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="SliderTitle" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Resim</label>
+            <input type="file" name="SliderImage" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Ekle</button>
+    </form>
+</div>

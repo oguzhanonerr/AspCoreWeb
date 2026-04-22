@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<Gallery>
+
+<div class="content">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr class="fw-bold">
+                <td>Id</td>
+                <td>Resim</td>
+                <td>İşlemler</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.GalleryId</td>
+                    <td>
+                        <img src="@item.GalleryImg" alt class="img-fluid" style="width:100px">
+                    </td>
+                    <td>
+                        <a href="/Admin/EditGallery?id=@item.GalleryId" class="btn btn-success">Değiştir</a>
+                        <a href="/Admin/DeleteGallery?id=@item.GalleryId" class="btn btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </table>
+        <a href="/Admin/AddGallery" class="btn btn-primary">Ekle</a>
+    </div>
+</div>

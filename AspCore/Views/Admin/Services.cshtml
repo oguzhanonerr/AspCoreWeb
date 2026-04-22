@@ -1,0 +1,31 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<Services>
+
+<div class="content">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr class="fw-bold">
+                <td>Id</td>
+                <td>Başlık</td>
+                <td>İkon</td>
+                <td>İşlemler</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ServicesId</td>
+                    <td>@item.ServicesTitle</td>
+                    <td>@item.ServicesIcon</td>
+                    <td>
+                        <a href="/Admin/EditServices?id=@item.ServicesId" class="btn btn-success">Değiştir</a>
+                        <a href="/Admin/DeleteServices?id=@item.ServicesId" class="btn btn-danger">Sil</a>
+                    </td>
+                </tr>
+            }
+        </table>
+        <a href="/Admin/AddServices" class="btn btn-primary">Ekle</a>
+    </div>
+</div>

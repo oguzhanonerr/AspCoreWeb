@@ -1,0 +1,25 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model Services
+
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="ServicesTitle" class="form-control" value="@Model.ServicesTitle">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="ServicesIcon" class="form-control" value="@Model.ServicesIcon">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Açıklama</label>
+            <textarea type="text" name="ServicesDescription" class="form-control">@Model.ServicesDescription</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Değiştir</button>
+        <a href="/Admin/Services" class="btn btn-info">Geri Dön</a>
+    </form>
+</div>

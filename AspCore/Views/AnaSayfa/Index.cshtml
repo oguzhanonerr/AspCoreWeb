@@ -1,0 +1,217 @@
+﻿@using AspCore.Models.ViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model AdminViewModel
+
+<section class="header-slider header_space">
+        <div class="swiper head_slider">
+            <div class="swiper-wrapper">
+            @foreach (var slider in Model.Sliders)
+            {
+                <div class="swiper-slide">
+                    <div class="slider_area slide_1">
+                        <img src="@slider.SliderImage" alt="">
+                        <div class="slider_text">
+                            <p>@slider.SliderTitle</p>
+                        </div>
+                    </div>
+                </div>
+            }
+            </div>
+        </div>
+    </section>
+    <section class="about_us about_us_space" data-scroll-index="1">
+        <div class="container">
+            <div class="row">
+                @foreach (var about in Model.Abouts)
+                {
+                    <div class="about_area text-center">
+                    <h3 class="title">@about.AboutHead</h3>
+                    <h5>@about.AboutTitle</h5>
+                    <p>@about.AboutDescription</p>
+                </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section class="info info_area_space">
+        <div class="row g-0">
+        @foreach (var info in Model.Infos)
+        {
+            <div class="info_1">
+                <div class="info_bg bg d-none d-md-block">
+                    <img src="@info.InfoImage" alt="">
+                </div>
+                <div class="col-lg-8 main_content">
+                    <h5 class="title">@info.InfoHead</h5>
+                    <h4>@info.InfoTitle</h4>
+                    <p>@info.InfoDescription</p>
+                </div>
+            </div>
+        }
+        </div>
+    </section>
+    <section class="services-section services_area" data-scroll-index="2">
+        <div class="container">
+            <div class="row">
+                <div class="service_head text-center">
+                    <h3>Hizmetlerimiz</h3>
+                </div>
+                <div class="service_content row">
+                @foreach (var services in Model.Services)
+                {
+                    <div class="col-md-4">
+                        <div class="service_item text-center">
+                            <span>@Html.Raw(services.ServicesIcon)</span>
+                            <h6>@services.ServicesTitle</h6>
+                            <p>@services.ServicesDescription</p>
+                        </div>
+                    </div>
+                }
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="gallery_section gallery_space" data-scroll-index="3">
+        <div class="container">
+            <div class="gallery_head text-center">
+                <h3>Galeri</h3>
+            </div>
+            <div class="row">
+                @foreach (var gallery in Model.Galleries)
+                {
+                     <div class="col-md-4 mb-4">
+                        <div class="gallery_box shadow-sm border rounded overflow-hidden">
+                            <a data-fslightbox="gallery" href="@gallery.GalleryImg">
+                                <img src="@gallery.GalleryImg" alt="" class="img-fluid w-100">
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    
+    <section class="blog_area blog_section_space" data-scroll-index="5">
+        <div class="container">
+            <div class="blog_head text-center">
+                <h3>Haberler</h3>
+            </div>
+            <div class="row">
+            @foreach (var news in Model.News)
+            {
+                <div class="col-md-4">
+                    <div class="blog text-center">
+                        <div class="blog_image">
+                            <img src="@news.NewsImage" alt="">
+                        </div>
+                        <div class="blog_text">
+                            <div class="blog_name">
+                                <h5>@news.NewsTitle</h5>
+                            </div>
+                            <div class="blog_content">
+                                <p>@news.NewsDescription
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            </div>
+        </div>
+    </section>
+
+     <section class="order_area order_space" data-scroll-index="4">
+        <div class="container">
+            <div class="order_head text-center">
+                <h3>Sipariş Oluştur</h3>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="order_form_area">
+                        <form action="/AnaSayfa/OrderSubmit" method="post">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form_group">
+                                        <input type="text" name="OrderSurname" placeholder="İsim Soyisim" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form_group">
+                                        <input type="email" name="OrdertEmail" placeholder="Email" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form_group">
+                                        <input type="tel" name="OrderPhone" placeholder="Telefon" required class="form-control">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form_group">
+                                        <textarea name="OrderMessage" placeholder="Mesajınız" required class="form-control" rows="5"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn_order">Gönder</button>
+                                </div>
+                           </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact_menu contact_space" data-scroll-index="6">
+        <div class="container">
+            <div class="contact_head text-center">
+                <h3>İletişim</h3>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact_page_card">
+                        <div class="contact_page_card_details">
+                            <h4 class="contact_page_card_title">Telefon</h4>
+                            <div class="contact_page_card_text">
+                                <i class="fa-solid fa-phone"></i><a href="/">+(310) 2591 21563</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact_page_card">
+                        <div class="contact_page_card_details">
+                            <h4 class="contact_page_card_title">Adres</h4>
+                            <div class="contact_page_card_text">
+                                <i class="fa-solid fa-location-dot"></i><a href="/">258 Dancing Street, Miland Line,HUYI
+                                    21563, NewYork</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact_page_card">
+                        <div class="contact_page_card_details">
+                            <h4 class="contact_page_card_title">E-Mail</h4>
+                            <div class="contact_page_card_text">
+                                <i class="fa-solid fa-envelope"></i><a href="/">help-delish@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="map_area map_space">
+    @foreach (var map in Model.Maps)
+    {
+        <div class="map_section">
+            <p>@Html.Raw(map.MapsLink)</p>
+        </div>
+    }
+    
+    </div>

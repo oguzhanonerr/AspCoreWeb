@@ -1,0 +1,15 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<Gallery>
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Resim</label>
+            <input type="file" name="GalleryImg" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary">Ekle</button>
+    </form>
+</div>

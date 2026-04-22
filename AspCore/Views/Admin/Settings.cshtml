@@ -1,0 +1,15 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model Maps
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data" action="/Admin/EditSettings">
+        <div class="mb-3">
+            <label class="form-label">Google Maps</label>
+            <input type="text" name="MapsLink" class="form-control" value="@Model.MapsLink">
+        </div>
+        <button type="submit" class="btn btn-success">Değiştir</button>
+    </form>
+</div>

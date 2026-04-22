@@ -1,0 +1,27 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model Info
+
+<div class="content">
+    <form class="form-group" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="InfoHead" class="form-control" value="@Model.InfoHead">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <input type="text" name="InfoTitle" class="form-control" value="@Model.InfoTitle">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Başlık</label>
+            <textarea type="text" name="InfoDescription" class="form-control">@Model.InfoDescription</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Resim</label>
+            <input type="file" name="InfoImage" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-success">Değiştir</button>
+    </form>
+</div>

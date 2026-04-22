@@ -1,0 +1,27 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@model List<About>
+
+<div class="content">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <tr class="fw-bold">
+                <td>Id</td>
+                <td>Başlık</td>
+                <td>İşlemler</td>
+            </tr>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AboutId</td>
+                    <td>@item.AboutTitle</td>
+                    <td>
+                        <a href="/Admin/EditAbout?id=@item.AboutId" class="btn btn-success">Değiştir</a>
+                    </td>
+                </tr>
+            }
+        </table>
+    </div>
+</div>
